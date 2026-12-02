@@ -316,6 +316,25 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 .rodape { padding: 0 var(--gutter) 40px; }
 .rodape-painel { max-width: var(--largura); margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; justify-content: space-between; font-size: 14px; color: var(--texto-suave); padding: 24px 32px; }
 .rodape-logo { height: 64px; width: auto; }
+.rodape-painel a { color: inherit; text-underline-offset: 3px; }
+.rodape-painel a:hover { color: var(--texto); }
+
+/* ── Aviso LGPD no formulário ──────────────────────────────────────────── */
+.form-aviso { margin: -4px 0 0; font-size: 13px; line-height: 1.5; color: var(--texto-suave); }
+.form-aviso a { color: var(--acento-claro); text-underline-offset: 3px; }
+
+/* ── Página de Política de Privacidade ─────────────────────────────────── */
+.politica { padding: 140px var(--gutter) 56px; }
+.politica-painel { max-width: 820px; margin: 0 auto; padding: clamp(28px, 5vw, 56px); }
+.politica-painel h1 { font-size: clamp(32px, 4.4vw, 54px); margin-bottom: .2em; }
+.politica-painel h2 { font-size: clamp(20px, 2vw, 26px); margin: 2em 0 .6em; }
+.politica-painel p, .politica-painel li { color: var(--texto-suave); line-height: 1.7; }
+.politica-painel strong { color: var(--texto); }
+.politica-painel ul, .politica-painel ol { padding-left: 1.2em; display: grid; gap: 6px; }
+.politica-painel a:not(.botao) { color: var(--acento-claro); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.politica-data { font-size: 14px; margin-bottom: 2em; }
+.politica-destaque { padding: 18px 20px; border-left: 3px solid var(--acento); background: rgb(0 108 224 / .1); border-radius: 0 12px 12px 0; }
+.politica-voltar { margin-top: 2.4em; }
 
 /* ── Revelar ao rolar ──────────────────────────────────────────────────── */
 .revelar { opacity: 0; transform: translateY(40px); transition: opacity 1s var(--ease), transform 1.2s var(--ease); }
