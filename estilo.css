@@ -306,15 +306,31 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 
 /* ── Contato ───────────────────────────────────────────────────────────── */
 .secao--contato { justify-items: center; }
-.painel--form { width: 100%; max-width: 760px; }
-.form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
-.campo { display: grid; gap: 6px; }
+/* Painel do formulário: 2 colunas no computador (info à esquerda, campos à direita) */
+.painel--form {
+  width: 100%; max-width: 1080px;
+  display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(28px, 4vw, 56px); align-items: start;
+}
+.painel--form h2 { font-size: clamp(28px, 3vw, 44px); }
+.contato-info > p { margin-bottom: 0; }
+.contato-info .contatos { margin-top: 24px; }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; margin: 0; }
+.campo { display: grid; gap: 4px; }
 .campo--inteiro { grid-column: 1 / -1; }
 .campo label { font-size: 13px; letter-spacing: .04em; color: var(--texto-suave); }
 .campo input, .campo textarea {
-  width: 100%; font: inherit; color: var(--texto);
-  background: rgb(255 255 255 / .04); border: 1px solid var(--linha); border-radius: 12px;
-  padding: 14px 16px; transition: border-color .3s, background .3s; resize: vertical;
+  width: 100%; font: inherit; font-size: 15px; color: var(--texto);
+  background: rgb(255 255 255 / .04); border: 1px solid var(--linha); border-radius: 10px;
+  padding: 10px 14px; transition: border-color .3s, background .3s; resize: vertical;
+}
+.campo textarea { min-height: 84px; }
+.form .botao { padding-block: 14px; margin-top: 4px; }
+@media (max-width: 900px) {
+  /* celular: título → formulário → contatos */
+  .painel--form { display: flex; flex-direction: column; max-width: 640px; gap: 0; }
+  .contato-info { display: contents; }
+  .painel--form .form { order: 1; margin-top: 22px; }
+  .contato-info .contatos { order: 2; margin-top: 28px; }
 }
 .campo input:focus, .campo textarea:focus { outline: none; border-color: var(--acento); background: rgb(255 255 255 / .07); }
 .campo.erro input { border-color: #d9776b; }

@@ -9,7 +9,7 @@ window.SITE = {
   contato: {
     email: "ribeiroesilvasolucoesenergia@gmail.com",
     // Opcional: chave do Web3Forms (https://web3forms.com). Se vazio, usa FormSubmit.
-    web3formsChave: "",
+    web3formsChave: "742136b3-4e20-491d-a96b-1f8b150e11c8",
     assunto: "Novo pedido de orçamento pelo site Ribeiro & Silva",
   },
 
