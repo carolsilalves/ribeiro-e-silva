@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://carolsilalves.github.io/ribeiro-e-silva/sitemap.xml
+Sitemap: https://ribeiroesilvaenergia.com.br/sitemap.xml

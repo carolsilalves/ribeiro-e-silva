@@ -130,8 +130,8 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 .secao-grade--direita > .painel { grid-column: 2; }
 .secao--larga { gap: 28px; justify-items: center; }
 .painel--cabecalho { width: 100%; max-width: var(--largura); }
-.cartoes { width: 100%; max-width: var(--largura); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
-@media (max-width: 1100px) { .cartoes { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cartoes > :last-child { grid-column: 1 / -1; } }
+.cartoes { width: 100%; max-width: var(--largura); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 1100px) { .cartoes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .cartoes { grid-template-columns: 1fr; } }
 .cartao h3 { margin-bottom: .4em; }
 .cartao { transition: transform .5s var(--ease), border-color .5s; }
@@ -233,7 +233,7 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 }
 
 /* ── Clientes ──────────────────────────────────────────────────────────── */
-.secao--clientes { justify-items: center; }
+.secao--clientes { justify-items: center; padding-bottom: clamp(24px, 4vh, 48px); }
 
 /* ── Faixa de números ──────────────────────────────────────────────────── */
 .numeros { padding: 0 var(--gutter); }
@@ -305,7 +305,7 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 .arte[data-parallax] { will-change: transform; }
 
 /* ── Contato ───────────────────────────────────────────────────────────── */
-.secao--contato { justify-items: center; }
+.secao--contato { justify-items: center; padding-top: clamp(24px, 4vh, 48px); }
 /* Painel do formulário: 2 colunas no computador (info à esquerda, campos à direita) */
 .painel--form {
   width: 100%; max-width: 1080px;
@@ -456,4 +456,10 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
   .revelar, .momento:first-of-type { opacity: 1; transform: none; filter: none; }
   .cine { height: 100svh; }
   .momento:not(:first-of-type), .cine-dica { display: none; }
+}
+
+/* Menos vão entre Clientes e Contato (também no celular) */
+@media (max-width: 860px) {
+  .secao--clientes { padding-bottom: 24px; }
+  .secao--contato { padding-top: 24px; }
 }
