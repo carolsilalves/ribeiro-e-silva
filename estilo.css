@@ -171,10 +171,19 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 .arte--galpao { opacity: .38; }
 .arte--retrato {
   right: max(var(--gutter), calc((100vw - var(--largura)) / 2 + 20px)); bottom: 0;
-  height: min(88%, 820px); width: auto; object-fit: contain; object-position: bottom;
+  height: min(74%, 680px); width: auto; object-fit: contain; object-position: bottom;
   mix-blend-mode: normal;
-  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
-          mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
+  /* luz do retrato puxada para o clima azul do site, para não parecer colado */
+  filter: brightness(.9) saturate(.88) contrast(1.04);
+  -webkit-mask-image: linear-gradient(to bottom, #000 64%, transparent 97%);
+          mask-image: linear-gradient(to bottom, #000 64%, transparent 97%);
+}
+/* halo azul atrás do retrato, que o integra ao galpão do fundo */
+.secao--sobre::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  right: max(var(--gutter), calc((100vw - var(--largura)) / 2 - 40px)); bottom: 6%;
+  width: min(44vw, 620px); aspect-ratio: 1;
+  background: radial-gradient(closest-side, rgb(0 108 224 / .28), transparent 72%);
 }
 .assinatura {
   display: flex; align-items: center; gap: 14px;
@@ -188,7 +197,7 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
   .secao--sobre { padding-top: 48px; }
   .arte--retrato {
     position: relative; inset: auto; justify-self: center; z-index: 0;
-    height: auto; width: min(78%, 340px); margin: 0 auto -48px;
+    height: auto; width: min(68%, 290px); margin: 0 auto -48px;
     -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
             mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
   }
@@ -462,4 +471,13 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 @media (max-width: 860px) {
   .secao--clientes { padding-bottom: 24px; }
   .secao--contato { padding-top: 24px; }
+}
+
+/* Menos vão entre Serviços e Portfólio */
+#servicos { padding-bottom: clamp(28px, 5vh, 52px); }
+#portfolio { padding-top: clamp(28px, 5vh, 52px); }
+@media (max-width: 860px) {
+  #servicos { padding-bottom: 28px; }
+  #portfolio { padding-top: 28px; }
+  .secao--sobre::after { display: none; }
 }
